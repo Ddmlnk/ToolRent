@@ -5,6 +5,7 @@ import Navbar from "@/components/layout/NavBar";
 import Background from "@/components/layout/Background";
 import TabBar from "@/components/layout/TabBar";
 import Footer from "@/components/layout/Footer";
+import { Suspense } from "react";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -29,10 +30,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-bg px-4 md:px-8 pb-28 md:pb-0`}
       >
         <Background />
-        <Navbar />
+        <Suspense fallback={null}>
+          <Navbar />
+        </Suspense>
         {children}
         <Footer />
-        <TabBar />
+        <Suspense fallback={null}>
+          <TabBar />
+        </Suspense>
       </body>
     </html>
   );
